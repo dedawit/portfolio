@@ -1,141 +1,126 @@
 import React, { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { NavLink } from "react-router-dom";
+import { Menu, X, Sun, Moon, Code2 } from "lucide-react";
+import { useTheme } from "../context/ThemeContext";
 
-interface NavbarProps {
-  scrolled: boolean;
-}
+const navLinks = [
+  { to: "/", label: "About" },
+  { to: "/skills", label: "Skills" },
+  { to: "/projects", label: "Projects" },
+  { to: "/articles", label: "Articles" },
+  { to: "/resume", label: "Resume" },
+  { to: "/contact", label: "Contact" },
+];
 
-const Navbar: React.FC<NavbarProps> = ({ scrolled }) => {
+const Navbar: React.FC = () => {
+  const { theme, toggleTheme } = useTheme();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  // Close menu when window is resized to desktop size
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768 && isMenuOpen) {
-        setIsMenuOpen(false);
-      }
+    const onScroll = () => setScrolled(window.scrollY > 50);
+    const onResize = () => {
+      if (window.innerWidth >= 768) setIsMenuOpen(false);
     };
+    window.addEventListener("scroll", onScroll);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
 
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [isMenuOpen]);
+  const linkClass = ({ isActive }: { isActive: boolean }) =>
+    `transition-colors duration-200 font-medium text-sm ${
+      isActive
+        ? "text-accent-500"
+        : "text-gray-600 dark:text-gray-300 hover:text-accent-500 dark:hover:text-accent-400"
+    }`;
+
+  const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
+    `block py-2 px-3 rounded transition-colors duration-200 font-medium ${
+      isActive
+        ? "text-accent-500 bg-amber-50 dark:bg-charcoal-800"
+        : "text-gray-600 dark:text-gray-300 hover:text-accent-500 hover:bg-amber-50 dark:hover:bg-charcoal-800"
+    }`;
 
   return (
-    <>
-      <header
-        className={`fixed w-full transition-all duration-300 z-[100] isolate ${
-          scrolled ? "bg-blue-900/90 shadow-lg" : "bg-transparent"
-        }`}
-      >
-        <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <h1 className="text-2xl font-bold text-white">My Portfolio</h1>
+    <header
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-white/90 dark:bg-charcoal-900/90 backdrop-blur-md shadow-md"
+          : "bg-white dark:bg-charcoal-900"
+      } border-b border-gray-200 dark:border-charcoal-700`}
+    >
+      <div className="container mx-auto px-4 py-3 flex justify-between items-center">
+        <NavLink
+          to="/"
+          className="flex items-center gap-2 text-xl font-bold text-gray-900 dark:text-white"
+        >
+          <Code2 className="w-6 h-6 text-accent-500" />
+          <span>
+            Dawit<span className="text-accent-500">.</span>dev
+          </span>
+        </NavLink>
 
-          {/* Mobile menu button */}
+        <nav className="hidden md:flex items-center gap-6">
+          {navLinks.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === "/"}
+              className={linkClass}
+            >
+              {link.label}
+            </NavLink>
+          ))}
           <button
-            className="md:hidden text-white focus:outline-none"
-            onClick={toggleMenu}
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            className="ml-2 p-2 rounded-full text-gray-600 dark:text-gray-300 hover:text-accent-500 dark:hover:text-accent-400 hover:bg-gray-100 dark:hover:bg-charcoal-800 transition-colors"
+          >
+            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+        </nav>
+
+        <div className="md:hidden flex items-center gap-2">
+          <button
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            className="p-2 rounded-full text-gray-600 dark:text-gray-300 hover:text-accent-500 transition-colors"
+          >
+            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <button
+            onClick={() => setIsMenuOpen((o) => !o)}
             aria-label="Toggle menu"
             aria-expanded={isMenuOpen}
+            className="p-2 text-gray-600 dark:text-gray-300 hover:text-accent-500 transition-colors"
           >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
-
-          {/* Desktop navigation */}
-          <nav className="hidden md:block">
-            <ul className="flex space-x-6 text-white">
-              <li>
-                <a
-                  href="#about"
-                  className="hover:text-blue-300 transition-colors"
-                >
-                  About
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#skills"
-                  className="hover:text-blue-300 transition-colors"
-                >
-                  Skills
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#projects"
-                  className="hover:text-blue-300 transition-colors"
-                >
-                  Projects
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#contact"
-                  className="hover:text-blue-300 transition-colors"
-                >
-                  Contact
-                </a>
-              </li>
-            </ul>
-          </nav>
         </div>
+      </div>
 
-        {/* Mobile navigation */}
-        {isMenuOpen && (
-          <div className="md:hidden bg-blue-900/95 shadow-lg">
-            <nav className="container mx-auto px-4 py-4">
-              <ul className="flex flex-col space-y-4 text-white">
-                <li>
-                  <a
-                    href="#about"
-                    className="block py-2 hover:text-blue-300 transition-colors"
-                    onClick={toggleMenu}
-                  >
-                    About
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#skills"
-                    className="block py-2 hover:text-blue-300 transition-colors"
-                    onClick={toggleMenu}
-                  >
-                    Skills
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#projects"
-                    className="block py-2 hover:text-blue-300 transition-colors"
-                    onClick={toggleMenu}
-                  >
-                    Projects
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#contact"
-                    className="block py-2 hover:text-blue-300 transition-colors"
-                    onClick={toggleMenu}
-                  >
-                    Contact
-                  </a>
-                </li>
-              </ul>
-            </nav>
-          </div>
-        )}
-      </header>
-      {/* Spacer div that adjusts height based on menu state */}
-      <div
-        className={`w-full transition-all duration-300 ${
-          isMenuOpen ? "pt-[200px]" : "pt-[72px]"
-        }`}
-      ></div>
-    </>
+      {isMenuOpen && (
+        <nav className="md:hidden border-t border-gray-200 dark:border-charcoal-700 bg-white dark:bg-charcoal-900">
+          <ul className="container mx-auto px-4 py-3 flex flex-col gap-1">
+            {navLinks.map((link) => (
+              <li key={link.to}>
+                <NavLink
+                  to={link.to}
+                  end={link.to === "/"}
+                  className={mobileLinkClass}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {link.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </header>
   );
 };
 

@@ -151,7 +151,7 @@ const SkillsOrbit = () => {
       {skills.map((skill, index) => (
         <div
           key={index}
-          className="skill-item absolute top-20 left-20 -translate-x-1/2 -translate-y-1/2 bg-blue-800 text-white px-3 py-1 rounded-full text-sm shadow-lg transition-transform duration-300 flex items-center z-20"
+          className="skill-item absolute top-20 left-20 -translate-x-1/2 -translate-y-1/2 bg-charcoal-800 dark:bg-charcoal-700 border border-accent-500/30 text-gray-200 px-3 py-1 rounded-full text-sm shadow-lg transition-transform duration-300 flex items-center z-20"
         >
           {skill.icon}
           {skill.name}
