@@ -62,7 +62,7 @@ const Footer: React.FC = () => {
                 <Github size={20} />
               </a>
               <a
-                href="https://linkedin.com/in/dawit-girma-7b8867228/"
+                href="https://www.linkedin.com/in/dedawit/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"

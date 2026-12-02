@@ -109,8 +109,8 @@ const SkillsPage: React.FC = () => {
             Skills & Technologies
           </h1>
           <p className="text-gray-500 dark:text-gray-400 max-w-xl">
-            My core technical toolkit, built through 3+ years of professional
-            backend development and 18+ delivered projects.
+            My core technical toolkit, built through 4+ years of professional
+            backend development (coding since 2023) and 18+ delivered projects.
           </p>
         </div>
 

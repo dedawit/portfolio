@@ -70,8 +70,8 @@ const ContactPage: React.FC = () => {
     {
       icon: <Linkedin size={16} />,
       label: "LinkedIn",
-      value: "linkedin.com/in/dawit-girma-7b8867228",
-      href: "https://linkedin.com/in/dawit-girma-7b8867228/",
+      value: "linkedin.com/in/dedawit",
+      href: "https://www.linkedin.com/in/dedawit/",
     },
     {
       icon: <FileText size={16} />,

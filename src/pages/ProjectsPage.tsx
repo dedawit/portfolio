@@ -34,7 +34,7 @@ const ProjectsPage: React.FC = () => {
           </h1>
           <p className="text-gray-500 dark:text-gray-400 max-w-xl">
             A selection of backend systems, full-stack apps, and marketing sites
-            built over 3+ years of professional work.
+            built over 4+ years of professional work (since 2023).
           </p>
         </div>
 

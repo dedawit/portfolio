@@ -24,10 +24,11 @@ const Hero: React.FC = () => {
           </p>
 
           <p className="text-gray-500 dark:text-gray-400 mb-6 max-w-lg leading-relaxed">
-            3+ years building production-grade backend systems — microservices,
-            REST APIs, real-time services, and cloud infrastructure. I turn
-            complex requirements into clean, scalable architecture using NestJS,
-            Node.js, PostgreSQL, Docker, gRPC, and RabbitMQ.
+            4+ years building production-grade backend systems (coding since
+            2023) — microservices, REST APIs, real-time services, and cloud
+            infrastructure. I turn complex requirements into clean, scalable
+            architecture using NestJS, Node.js, PostgreSQL, Docker, gRPC, and
+            RabbitMQ.
           </p>
 
           <div className="flex flex-wrap gap-4 text-sm text-gray-500 dark:text-gray-400 mb-8">
@@ -36,8 +37,8 @@ const Hero: React.FC = () => {
               Ethiopia
             </span>
             <span className="flex items-center gap-1.5">
-              <Briefcase size={14} className="text-accent-500" /> 3 Years
-              Experience
+              <Briefcase size={14} className="text-accent-500" /> 4+ Years
+              Experience (Since 2023)
             </span>
             <span className="flex items-center gap-1.5">
               <GraduationCap size={14} className="text-accent-500" /> BSc

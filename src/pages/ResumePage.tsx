@@ -43,7 +43,7 @@ const ResumePage: React.FC = () => {
                 <Github size={11} /> github.com/dedawit
               </span>
               <span className="flex items-center gap-1">
-                <Linkedin size={11} /> linkedin.com/in/dawit-girma-7b8867228
+                <Linkedin size={11} /> linkedin.com/in/dedawit
               </span>
               <span className="flex items-center gap-1">
                 <Globe size={11} /> dev.to/dedawit
@@ -63,10 +63,12 @@ const ResumePage: React.FC = () => {
             <section className="mb-5 print:mb-3">
               <h2 className={sectionHead}>Summary</h2>
               <p className="text-xs text-gray-600 dark:text-gray-300 print:text-gray-600 leading-relaxed">
-                Backend engineer with 2+ years of professional experience
-                delivering scalable APIs, microservices, and distributed
-                systems. Specialises in NestJS, gRPC, and event-driven
-                architectures. BSc Information Systems, Addis Ababa University.
+                Backend engineer with 4+ years of professional experience
+                (coding since 2023) delivering scalable APIs, microservices, and
+                distributed systems. Specialises in NestJS, gRPC, and
+                event-driven architectures, alongside active cybersecurity
+                practice and daily CTF problem-solving. BSc Information Systems,
+                Addis Ababa University.
               </p>
             </section>
 
@@ -83,7 +85,10 @@ const ResumePage: React.FC = () => {
                   items: "React.js · TypeScript · JavaScript · HTML5 · CSS3",
                 },
                 { label: "Databases", items: "PostgreSQL · MySQL · MongoDB" },
-                { label: "DevOps", items: "Docker" },
+                {
+                  label: "DevOps & Security",
+                  items: "Docker · Offensive Security · CTF Challenges",
+                },
               ].map((s) => (
                 <div key={s.label} className="mb-2 print:mb-1">
                   <p className="text-xs font-semibold text-gray-700 dark:text-gray-200 print:text-gray-700">
@@ -96,7 +101,7 @@ const ResumePage: React.FC = () => {
               ))}
             </section>
 
-            <section>
+            <section className="mb-5 print:mb-3">
               <h2 className={sectionHead}>Education</h2>
               <p className="text-xs font-semibold text-gray-800 dark:text-gray-100 print:text-gray-800">
                 BSc in Information Systems
@@ -107,6 +112,30 @@ const ResumePage: React.FC = () => {
               <p className="text-xs text-gray-400 dark:text-gray-500 print:text-gray-400 mt-0.5">
                 Addis Ababa, Ethiopia
               </p>
+            </section>
+
+            <section>
+              <h2 className={sectionHead}>Cybersecurity & CTFs</h2>
+              <ul className="list-disc list-inside text-xs text-gray-600 dark:text-gray-300 print:text-gray-600 space-y-1 print:space-y-0.5 leading-relaxed">
+                <li>
+                  Self-directed cybersecurity practitioner and educator utilizing
+                  curated online resources and daily Capture The Flag (CTF) labs.
+                </li>
+                <li>
+                  Active daily competitor on{" "}
+                  <span className="font-semibold text-gray-800 dark:text-gray-200 print:text-gray-800">
+                    TryHackMe (Top 15%)
+                  </span>
+                  , CyLabs, and Buna Bytes (local platform).
+                </li>
+                <li>
+                  Competed in national and local CTF competitions, including the{" "}
+                  <span className="font-semibold text-gray-800 dark:text-gray-200 print:text-gray-800">
+                    INSA 7th Cyber Awareness CTF
+                  </span>{" "}
+                  (October).
+                </li>
+              </ul>
             </section>
           </div>
 
@@ -124,7 +153,7 @@ const ResumePage: React.FC = () => {
                   </p>
                 </div>
                 <span className="text-xs text-gray-400 dark:text-gray-500 print:text-gray-400 shrink-0 ml-2">
-                  2023 – Present
+                  2023 – Present (4+ yrs)
                 </span>
               </div>
               <ul className="list-disc list-inside text-xs text-gray-600 dark:text-gray-300 print:text-gray-600 space-y-1 print:space-y-0.5 mt-1.5 leading-relaxed">
